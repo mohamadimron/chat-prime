@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Dashboard App - Settings</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <link rel="stylesheet" href="/tabler/css/tabler.min.css">
+    <link rel="stylesheet" href="/tabler/css/tabler-flags.min.css">
+    <link rel="stylesheet" href="/tabler/css/tabler-payments.min.css">
+    <link rel="stylesheet" href="/tabler/css/tabler-vendors.min.css">
+    <link rel="stylesheet" href="/tabler/css/demo.min.css">
+    <style>
+      .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+      }
+      .status-online {
+        background-color: #2fb344;
+      }
+      .status-offline {
+        background-color: #d63939;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- Top navigation -->
+      <header class="navbar navbar-expand-md navbar-light d-print-none">
+        <div class="container-xl">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+            Dashboard App
+          </h1>
+          <div class="navbar-nav flex-row order-md-last">
+            <div class="d-flex">
+              <div class="status-indicator status-online" id="status-indicator" title="Connected"></div>
+              <span id="connection-status">Connected</span>
+            </div>
+            <div class="nav-item dropdown d-none d-md-flex me-3">
+              <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
+                <span class="badge bg-red"></span>
+              </a>
+              <div class="dropdown-menu dropdown-menu-arrow dropdown-menu-end notification-dropdown">
+                <h3 class="dropdown-header">Notifications</h3>
+                <a href="#" class="dropdown-item d-flex">
+                  <span class="avatar me-3 rounded">U</span>
+                  <div>
+                    <strong>User</strong> updated settings
+                    <div class="text-muted">30 minutes ago</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="nav-item dropdown">
+              <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
+                <span class="avatar avatar-sm" style="background-image: url(https://cdn.jsdelivr.net/gh/TablerHQ/tabler@main/src/static/avatars/000m.jpg)"></span>
+                <div class="d-none d-xl-block ps-2">
+                  <div>Admin User</div>
+                  <div class="mt-1 small text-muted">Administrator</div>
+                </div>
+              </a>
+              <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                <a href="#" class="dropdown-item">Profile</a>
+                <a href="./" class="dropdown-item">Dashboard</a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item text-danger">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="navbar-expand-md">
+        <div class="collapse navbar-collapse" id="navbar-menu">
+          <div class="navbar navbar-light">
+            <div class="container-xl">
+              <ul class="navbar-nav">
+                <li class="nav-item">
+                  <a class="nav-link" href="./">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12h-2" /><path d="M12 5v-2" /><path d="M12 19v2" /><path d="M5 12v.01" /><path d="M12 5v.01" /><path d="M19 12h2" /><path d="M12 19h.01" /><path d="M18.4 18.4l1.2 1.2" /><path d="M18.4 5.6l1.2 -1.2" /><path d="M5.6 18.4l-1.2 -1.2" /><path d="M5.6 5.6l-1.2 1.2" /></svg>
+                    </span>
+                    <span class="nav-link-title">Dashboard</span>
+                  </a>
+                </li>
+                <li class="nav-item active">
+                  <a class="nav-link" href="./settings.html">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg>
+                    </span>
+                    <span class="nav-link-title">Settings</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-xl">
+          <!-- Page title -->
+          <div class="page-header d-print-none">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="page-title">System Settings</h2>
+                <div class="page-pretitle">Configure your dashboard application</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="row">
+              <div class="col-12">
+                <div class="row row-cards">
+                  <div class="col-md-12">
+                    <div class="card">
+                      <div class="card-header">
+                        <h3 class="card-title">General Settings</h3>
+                      </div>
+                      <div class="card-body">
+                        <form id="general-settings-form">
+                          <div class="row">
+                            <div class="col-xl-12">
+                              <div class="row">
+                                <div class="col-md-6">
+                                  <div class="mb-3">
+                                    <label class="form-label">Application Name</label>
+                                    <input type="text" class="form-control" id="app-name" name="app-name" value="Dashboard App" placeholder="Enter application name">
+                                  </div>
+                                </div>
+                                <div class="col-md-6">
+                                  <div class="mb-3">
+                                    <label class="form-label">Theme</label>
+                                    <select class="form-select" id="app-theme" name="app-theme">
+                                      <option value="light">Light</option>
+                                      <option value="dark">Dark</option>
+                                      <option value="auto" selected>Auto (System)</option>
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              <div class="row">
+                                <div class="col-md-6">
+                                  <div class="mb-3">
+                                    <label class="form-label">Default Language</label>
+                                    <select class="form-select" id="app-language" name="app-language">
+                                      <option value="en" selected>English</option>
+                                      <option value="es">Spanish</option>
+                                      <option value="fr">French</option>
+                                      <option value="de">German</option>
+                                      <option value="id">Indonesian</option>
+                                    </select>
+                                  </div>
+                                </div>
+                                <div class="col-md-6">
+                                  <div class="mb-3">
+                                    <label class="form-label">Timezone</label>
+                                    <select class="form-select" id="app-timezone" name="app-timezone">
+                                      <option value="UTC">UTC</option>
+                                      <option value="GMT">GMT</option>
+                                      <option value="EST">EST</option>
+                                      <option value="PST">PST</option>
+                                      <option value="Asia/Jakarta" selected>Asia/Jakarta</option>
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                              
+                              <div class="mb-3">
+                                <label class="form-label">Application Description</label>
+                                <textarea class="form-control" id="app-description" name="app-description" rows="3" placeholder="Describe your application"></textarea>
+                              </div>
+                              
+                              <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="enable-logging" name="enable-logging" checked>
+                                <label class="form-check-label" for="enable-logging">
+                                  Enable detailed logging
+                                </label>
+                              </div>
+                              
+                              <div class="form-check mb-3">
+                                <input class="form-check-input" type="checkbox" id="enable-notifications" name="enable-notifications" checked>
+                                <label class="form-check-label" for="enable-notifications">
+                                  Enable system notifications
+                                </label>
+                              </div>
+                            </div>
+                          </div>
+                        </form>
+                      </div>
+                      <div class="card-footer text-end">
+                        <div class="d-flex">
+                          <a href="./" class="btn btn-link">Cancel</a>
+                          <button type="submit" form="general-settings-form" class="btn btn-primary ms-auto">Save Settings</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <div class="card">
+                      <div class="card-header">
+                        <h3 class="card-title">Security Settings</h3>
+                      </div>
+                      <div class="card-body">
+                        <form id="security-settings-form">
+                          <div class="mb-3">
+                            <label class="form-label">Password Strength</label>
+                            <select class="form-select" id="password-strength" name="password-strength">
+                              <option value="low">Low (Min. 6 characters)</option>
+                              <option value="medium" selected>Medium (Min. 8 characters, 1 number)</option>
+                              <option value="high">High (Min. 10 characters, 1 number, 1 special character)</option>
+                              <option value="very-high">Very High (Min. 12 characters, 1 number, 1 uppercase, 1 lowercase, 1 special character)</option>
+                            </select>
+                          </div>
+                          
+                          <div class="mb-3">
+                            <label class="form-label">Session Timeout (minutes)</label>
+                            <input type="number" class="form-control" id="session-timeout" name="session-timeout" value="30" min="5" max="120">
+                          </div>
+                          
+                          <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="enable-2fa" name="enable-2fa">
+                            <label class="form-check-label" for="enable-2fa">
+                              Enable Two-Factor Authentication
+                            </label>
+                          </div>
+                          
+                          <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="require-https" name="require-https" checked>
+                            <label class="form-check-label" for="require-https">
+                              Require HTTPS connections
+                            </label>
+                          </div>
+                        </form>
+                      </div>
+                      <div class="card-footer text-end">
+                        <button type="submit" form="security-settings-form" class="btn btn-primary">Save Security Settings</button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="col-md-6">
+                    <div class="card">
+                      <div class="card-header">
+                        <h3 class="card-title">Notification Settings</h3>
+                      </div>
+                      <div class="card-body">
+                        <form id="notification-settings-form">
+                          <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="email-notifications" name="email-notifications" checked>
+                            <label class="form-check-label" for="email-notifications">
+                              Email notifications
+                            </label>
+                          </div>
+                          
+                          <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="push-notifications" name="push-notifications" checked>
+                            <label class="form-check-label" for="push-notifications">
+                              Push notifications
+                            </label>
+                          </div>
+                          
+                          <div class="form-check mb-3">
+                            <input class="form-check-input" type="checkbox" id="in-app-notifications" name="in-app-notifications" checked>
+                            <label class="form-check-label" for="in-app-notifications">
+                              In-app notifications
+                            </label>
+                          </div>
+                          
+                          <div class="mb-3">
+                            <label class="form-label">Notification Email</label>
+                            <input type="email" class="form-control" id="notification-email" name="notification-email" value="admin@example.com" placeholder="Enter email for notifications">
+                          </div>
+                          
+                          <div class="mb-3">
+                            <label class="form-label">Notification Frequency</label>
+                            <select class="form-select" id="notification-frequency" name="notification-frequency">
+                              <option value="immediate" selected>Immediate</option>
+                              <option value="daily">Daily Digest</option>
+                              <option value="weekly">Weekly Digest</option>
+                              <option value="never">Never</option>
+                            </select>
+                          </div>
+                        </form>
+                      </div>
+                      <div class="card-footer text-end">
+                        <button type="submit" form="notification-settings-form" class="btn btn-primary">Save Notification Settings</button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="col-12">
+                    <div class="card">
+                      <div class="card-header">
+                        <h3 class="card-title">System Information</h3>
+                      </div>
+                      <div class="card-body">
+                        <div class="datagrid">
+                          <div class="datagrid-item">
+                            <div class="datagrid-title">Application Version</div>
+                            <div class="datagrid-content">1.0.0</div>
+                          </div>
+                          <div class="datagrid-item">
+                            <div class="datagrid-title">Node.js Version</div>
+                            <div class="datagrid-content" id="node-version">-</div>
+                          </div>
+                          <div class="datagrid-item">
+                            <div class="datagrid-title">Socket.IO Version</div>
+                            <div class="datagrid-content" id="socketio-version">-</div>
+                          </div>
+                          <div class="datagrid-item">
+                            <div class="datagrid-title">Database</div>
+                            <div class="datagrid-content">SQLite</div>
+                          </div>
+                          <div class="datagrid-item">
+                            <div class="datagrid-title">Connected Clients</div>
+                            <div class="datagrid-content" id="connected-clients">0</div>
+                          </div>
+                          <div class="datagrid-item">
+                            <div class="datagrid-title">Uptime</div>
+                            <div class="datagrid-content" id="uptime">-</div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="card-footer">
+                        <div class="row align-items-center">
+                          <div class="col">
+                            <div class="text-muted">
+                              Last updated: <span id="last-settings-update">Never</span>
+                            </div>
+                          </div>
+                          <div class="col-auto">
+                            <button class="btn btn-primary" id="refresh-system-info">Refresh System Info</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl">
+            <div class="row text-center align-items-center flex-row-reverse">
+              <div class="col-lg-auto ms-lg-auto">
+                <ul class="list-inline list-inline-dots mb-0">
+                  <li class="list-inline-item"><a href="./" class="link-secondary">Dashboard</a></li>
+                  <li class="list-inline-item"><a href="#" class="link-secondary">Documentation</a></li>
+                  <li class="list-inline-item"><a href="#" class="link-secondary">API</a></li>
+                </ul>
+              </div>
+              <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                <ul class="list-inline list-inline-dots mb-0">
+                  <li class="list-inline-item">
+                    Copyright &copy; 2023
+                    <a href="#" class="link-secondary">Dashboard App</a>.
+                    All rights reserved.
+                  </li>
+                  <li class="list-inline-item">
+                    <a href="#" class="link-secondary" rel="noopener">v1.0.0</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+
+    <!-- Scripts -->
+    <script src="/tabler/js/tabler.min.js"></script>
+    <script src="/tabler/js/demo.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      // Socket.IO connection
+      const socket = io();
+      
+      // Update connection status
+      socket.on('connect', function() {
+        document.getElementById('status-indicator').className = 'status-indicator status-online';
+        document.getElementById('connection-status').textContent = 'Connected';
+        console.log('Connected to server');
+        
+        // Refresh system info when connected
+        refreshSystemInfo();
+      });
+      
+      socket.on('disconnect', function() {
+        document.getElementById('status-indicator').className = 'status-indicator status-offline';
+        document.getElementById('connection-status').textContent = 'Disconnected';
+        console.log('Disconnected from server');
+      });
+      
+      // Listen for settings updates
+      socket.on('settings_updated', function(data) {
+        console.log('Settings updated:', data);
+        document.getElementById('last-settings-update').textContent = new Date().toLocaleString();
+        
+        // Show a notification
+        showNotification('Settings updated successfully', 'green');
+      });
+      
+      // Listen for dashboard updates
+      socket.on('dashboard_update_received', function(data) {
+        console.log('Received dashboard update:', data);
+      });
+      
+      // Send activity update
+      socket.emit('activity', {
+        type: 'settings_view',
+        timestamp: new Date().toISOString()
+      });
+      
+      // Form submission handlers
+      document.getElementById('general-settings-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        
+        // Prepare data to send
+        const settingsData = {
+          'app-name': formData.get('app-name'),
+          'app-theme': formData.get('app-theme'),
+          'app-language': formData.get('app-language'),
+          'app-timezone': formData.get('app-timezone'),
+          'app-description': formData.get('app-description'),
+          'enable-logging': formData.get('enable-logging') === 'on',
+          'enable-notifications': formData.get('enable-notifications') === 'on'
+        };
+        
+        // Send settings update via Socket.IO
+        socket.emit('settings_update', {
+          type: 'general',
+          data: settingsData
+        });
+        
+        showNotification('General settings saved successfully', 'green');
+      });
+      
+      document.getElementById('security-settings-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        
+        // Prepare data to send
+        const settingsData = {
+          'password-strength': formData.get('password-strength'),
+          'session-timeout': formData.get('session-timeout'),
+          'enable-2fa': formData.get('enable-2fa') === 'on',
+          'require-https': formData.get('require-https') === 'on'
+        };
+        
+        // Send settings update via Socket.IO
+        socket.emit('settings_update', {
+          type: 'security',
+          data: settingsData
+        });
+        
+        showNotification('Security settings saved successfully', 'green');
+      });
+      
+      document.getElementById('notification-settings-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const formData = new FormData(this);
+        
+        // Prepare data to send
+        const settingsData = {
+          'email-notifications': formData.get('email-notifications') === 'on',
+          'push-notifications': formData.get('push-notifications') === 'on',
+          'in-app-notifications': formData.get('in-app-notifications') === 'on',
+          'notification-email': formData.get('notification-email'),
+          'notification-frequency': formData.get('notification-frequency')
+        };
+        
+        // Send settings update via Socket.IO
+        socket.emit('settings_update', {
+          type: 'notifications',
+          data: settingsData
+        });
+        
+        showNotification('Notification settings saved successfully', 'green');
+      });
+      
+      // Refresh system info button
+      document.getElementById('refresh-system-info').addEventListener('click', refreshSystemInfo);
+      
+      // Function to refresh system information
+      function refreshSystemInfo() {
+        // In a real app, this would fetch actual system info from the server
+        // For demo purposes, we'll simulate values
+        document.getElementById('node-version').textContent = 'v18.17.0';
+        document.getElementById('socketio-version').textContent = '4.7.2';
+        document.getElementById('connected-clients').textContent = socket.id ? '1' : '0';
+        document.getElementById('uptime').textContent = formatUptime(process.uptime ? process.uptime() : 0);
+      }
+      
+      // Helper function to format uptime
+      function formatUptime(uptime) {
+        const days = Math.floor(uptime / 86400);
+        const hours = Math.floor((uptime % 86400) / 3600);
+        const minutes = Math.floor((uptime % 3600) / 60);
+        
+        if (days > 0) {
+          return `${days}d ${hours}h ${minutes}m`;
+        } else if (hours > 0) {
+          return `${hours}h ${minutes}m`;
+        } else {
+          return `${minutes}m`;
+        }
+      }
+      
+      // Helper function to show notifications
+      function showNotification(message, type = 'primary') {
+        // Create notification element
+        const notification = document.createElement('div');
+        notification.className = `alert alert-${type} alert-dismissible`;
+        notification.setAttribute('role', 'alert');
+        notification.innerHTML = `
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        `;
+        
+        // Add to page
+        const container = document.querySelector('.container-xl');
+        container.insertBefore(notification, container.firstChild);
+        
+        // Auto-remove after 5 seconds
+        setTimeout(() => {
+          if (notification.parentNode) {
+            notification.remove();
+          }
+        }, 5000);
+      }
+      
+      // Initialize the page
+      document.addEventListener('DOMContentLoaded', function() {
+        // Set last settings update time
+        document.getElementById('last-settings-update').textContent = new Date().toLocaleString();
+        
+        // Format uptime if we have access to uptime
+        if (typeof process !== 'undefined' && process.uptime) {
+          document.getElementById('uptime').textContent = formatUptime(process.uptime());
+        } else {
+          // Fallback for browser
+          document.getElementById('uptime').textContent = 'Calculating...';
+        }
+      });
+    </script>
+  </body>
+</html>

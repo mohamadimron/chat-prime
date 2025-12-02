@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8"/>
+    <title>Dashboard App - Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+    <meta http-equiv="X-UA-Compatible" content="ie=edge"/>
+    <link rel="stylesheet" href="/tabler/css/tabler.min.css">
+    <link rel="stylesheet" href="/tabler/css/tabler-flags.min.css">
+    <link rel="stylesheet" href="/tabler/css/tabler-payments.min.css">
+    <link rel="stylesheet" href="/tabler/css/tabler-vendors.min.css">
+    <link rel="stylesheet" href="/tabler/css/demo.min.css">
+    <style>
+      .status-indicator {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+      }
+      .status-online {
+        background-color: #2fb344;
+      }
+      .status-offline {
+        background-color: #d63939;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <!-- Top navigation -->
+      <header class="navbar navbar-expand-md navbar-light d-print-none">
+        <div class="container-xl">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-menu">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <h1 class="navbar-brand navbar-brand-autodark d-none-navbar-horizontal pe-0 pe-md-3">
+            Dashboard App
+          </h1>
+          <div class="navbar-nav flex-row order-md-last">
+            <div class="d-flex">
+              <div class="status-indicator status-online" id="status-indicator" title="Connected"></div>
+              <span id="connection-status">Connected</span>
+            </div>
+            <div class="nav-item dropdown d-none d-md-flex me-3">
+              <a href="#" class="nav-link px-0" data-bs-toggle="dropdown" tabindex="-1" aria-label="Show notifications">
+                <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6" /><path d="M9 17v1a3 3 0 0 0 6 0v-1" /></svg>
+                <span class="badge bg-red"></span>
+              </a>
+              <div class="dropdown-menu dropdown-menu-arrow dropdown-menu-end notification-dropdown">
+                <h3 class="dropdown-header">Notifications</h3>
+                <a href="#" class="dropdown-item d-flex">
+                  <span class="avatar me-3 rounded">U</span>
+                  <div>
+                    <strong>User</strong> updated settings
+                    <div class="text-muted">30 minutes ago</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+            <div class="nav-item dropdown">
+              <a href="#" class="nav-link d-flex lh-1 text-reset p-0" data-bs-toggle="dropdown" aria-label="Open user menu">
+                <span class="avatar avatar-sm" style="background-image: url(https://cdn.jsdelivr.net/gh/TablerHQ/tabler@main/src/static/avatars/000m.jpg)"></span>
+                <div class="d-none d-xl-block ps-2">
+                  <div>Admin User</div>
+                  <div class="mt-1 small text-muted">Administrator</div>
+                </div>
+              </a>
+              <div class="dropdown-menu dropdown-menu-end dropdown-menu-arrow">
+                <a href="#" class="dropdown-item">Profile</a>
+                <a href="./settings.html" class="dropdown-item">Settings</a>
+                <div class="dropdown-divider"></div>
+                <a href="#" class="dropdown-item text-danger">Logout</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="navbar-expand-md">
+        <div class="collapse navbar-collapse" id="navbar-menu">
+          <div class="navbar navbar-light">
+            <div class="container-xl">
+              <ul class="navbar-nav">
+                <li class="nav-item active">
+                  <a class="nav-link" href="./">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12h-2" /><path d="M12 5v-2" /><path d="M12 19v2" /><path d="M5 12v.01" /><path d="M12 5v.01" /><path d="M19 12h2" /><path d="M12 19h.01" /><path d="M18.4 18.4l1.2 1.2" /><path d="M18.4 5.6l1.2 -1.2" /><path d="M5.6 18.4l-1.2 -1.2" /><path d="M5.6 5.6l-1.2 1.2" /></svg>
+                    </span>
+                    <span class="nav-link-title">Dashboard</span>
+                  </a>
+                </li>
+                <li class="nav-item">
+                  <a class="nav-link" href="./settings.html">
+                    <span class="nav-link-icon d-md-none d-lg-inline-block">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg>
+                    </span>
+                    <span class="nav-link-title">Settings</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-wrapper">
+        <div class="container-xl">
+          <!-- Page title -->
+          <div class="page-header d-print-none">
+            <div class="row align-items-center">
+              <div class="col">
+                <h2 class="page-title">Dashboard</h2>
+                <div class="page-pretitle">Overview & Analytics</div>
+              </div>
+              <!-- Page title actions -->
+              <div class="col-auto ms-auto d-print-none">
+                <div class="btn-list">
+                  <a href="./settings.html" class="btn btn-primary d-none d-sm-inline-block">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg>
+                    System Settings
+                  </a>
+                  <a href="./settings.html" class="btn btn-primary d-sm-none btn-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065z" /><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0" /></svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div class="page-body">
+          <div class="container-xl">
+            <div class="row row-deck row-cards">
+              <div class="col-sm-6 col-lg-3">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-center">
+                      <div class="subheader">Total Users</div>
+                      <div class="ms-auto lh-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-users" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                          <circle cx="9" cy="7" r="4"></circle>
+                          <path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"></path>
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                          <path d="M21 21v-2a4 4 0 0 0 -3 -3.85"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="h1 mb-3">1,234</div>
+                    <div class="d-flex mb-2">
+                      <div>Of 1,500 total</div>
+                      <div class="ms-auto">
+                        <span class="text-green d-inline-flex align-items-center lh-1">
+                          7% <!-- Download SVG icon from http://tabler-icons.io/i/trending-up -->
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-trending-up" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M3 17l6 -6l4 4l8 -8"></path>
+                            <path d="M14 7l7 0l0 7"></path>
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="progress progress-sm">
+                      <div class="progress-bar bg-green" style="width: 82%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-sm-6 col-lg-3">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-center">
+                      <div class="subheader">Revenue</div>
+                      <div class="ms-auto lh-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-currency-dollar" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                          <path d="M16.7 8a3 3 0 0 0 -2.7 -2h-4a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6h-4a3 3 0 0 1 -2.7 -2"></path>
+                          <path d="M12 3v3m0 12v3"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-baseline">
+                      <div class="h1 mb-0 me-2">$1,234.56</div>
+                      <div class="me-auto">
+                        <span class="text-green d-inline-flex align-items-center lh-1">
+                          4.5% <!-- Download SVG icon from http://tabler-icons.io/i/trending-up -->
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-trending-up" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M3 17l6 -6l4 4l8 -8"></path>
+                            <path d="M14 7l7 0l0 7"></path>
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="mt-1 mb-1 text-muted">12% higher than last month</div>
+                    <div class="progress progress-sm">
+                      <div class="progress-bar bg-green" style="width: 60%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-sm-6 col-lg-3">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-center">
+                      <div class="subheader">Active Sessions</div>
+                      <div class="ms-auto lh-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-activity" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                          <path d="M3 12h4l3 8l4 -16l3 8h4"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-baseline">
+                      <div class="h1 mb-0 me-2">3,456</div>
+                      <div class="me-auto">
+                        <span class="text-green d-inline-flex align-items-center lh-1">
+                          1.2% <!-- Download SVG icon from http://tabler-icons.io/i/trending-up -->
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-trending-up" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M3 17l6 -6l4 4l8 -8"></path>
+                            <path d="M14 7l7 0l0 7"></path>
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="mt-1 mb-1 text-muted">5% higher than yesterday</div>
+                    <div class="progress progress-sm">
+                      <div class="progress-bar bg-green" style="width: 75%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-sm-6 col-lg-3">
+                <div class="card">
+                  <div class="card-body">
+                    <div class="d-flex align-items-center">
+                      <div class="subheader">Server Uptime</div>
+                      <div class="ms-auto lh-1">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-server" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                          <path d="M3 4m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"></path>
+                          <path d="M3 12m0 3a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3z"></path>
+                          <path d="M7 8v.01"></path>
+                          <path d="M7 16v.01"></path>
+                          <path d="M11 8h6"></path>
+                          <path d="M11 16h6"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <div class="d-flex align-items-baseline">
+                      <div class="h1 mb-0 me-2">99.9%</div>
+                      <div class="me-auto">
+                        <span class="text-green d-inline-flex align-items-center lh-1">
+                          0.2% <!-- Download SVG icon from http://tabler-icons.io/i/trending-up -->
+                          <svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-trending-up" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+                            <path d="M3 17l6 -6l4 4l8 -8"></path>
+                            <path d="M14 7l7 0l0 7"></path>
+                          </svg>
+                        </span>
+                      </div>
+                    </div>
+                    <div class="mt-1 mb-1 text-muted">30 days operational</div>
+                    <div class="progress progress-sm">
+                      <div class="progress-bar bg-green" style="width: 99.9%"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-12">
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Real-time Activity</h3>
+                  </div>
+                  <div class="card-body">
+                    <div class="row">
+                      <div class="col-md-8">
+                        <div id="chart" style="height: 250px;"></div>
+                      </div>
+                      <div class="col-md-4">
+                        <h4>Live Activity</h4>
+                        <div class="list-group list-group-flush">
+                          <div class="list-group-item">
+                            <div class="row">
+                              <div class="col-auto">
+                                <span class="avatar bg-blue-lt">U</span>
+                              </div>
+                              <div class="col text-truncate">
+                                <div>John Doe</div>
+                                <div class="text-muted text-truncate">Updated account settings</div>
+                              </div>
+                              <div class="col-auto align-self-center">
+                                <div class="status-indicator status-online"></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="list-group-item">
+                            <div class="row">
+                              <div class="col-auto">
+                                <span class="avatar bg-green-lt">A</span>
+                              </div>
+                              <div class="col text-truncate">
+                                <div>Alice Smith</div>
+                                <div class="text-muted text-truncate">Created new project</div>
+                              </div>
+                              <div class="col-auto align-self-center">
+                                <div class="status-indicator status-online"></div>
+                              </div>
+                            </div>
+                          </div>
+                          <div class="list-group-item">
+                            <div class="row">
+                              <div class="col-auto">
+                                <span class="avatar bg-purple-lt">R</span>
+                              </div>
+                              <div class="col text-truncate">
+                                <div>Robert Johnson</div>
+                                <div class="text-muted text-truncate">Uploaded new files</div>
+                              </div>
+                              <div class="col-auto align-self-center">
+                                <div class="status-indicator status-offline"></div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">Recent Activity</h3>
+                    <div class="card-actions">
+                      <a href="#" class="btn btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12h14" /><path d="M13 18l6 -6" /><path d="M13 6l6 6" /></svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="list-group list-group-flush list-group-hoverable">
+                    <div class="list-group-item">
+                      <div class="row align-items-center">
+                        <div class="col-auto">
+                          <span class="avatar">U</span>
+                        </div>
+                        <div class="col text-truncate">
+                          <div class="d-flex align-items-center">
+                            <span class="text-body d-block">John Doe</span>
+                            <div class="ms-2 d-none d-md-inline">
+                              <span class="badge badge-sm bg-green-lt">New</span>
+                            </div>
+                          </div>
+                          <div class="text-muted text-truncate mt-n1">Updated account settings</div>
+                        </div>
+                        <div class="col-auto">
+                          <small class="text-muted">10:00 AM</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list-group-item">
+                      <div class="row align-items-center">
+                        <div class="col-auto">
+                          <span class="avatar" style="background-image: url(https://cdn.jsdelivr.net/gh/TablerHQ/tabler@main/src/static/avatars/006m.jpg)"></span>
+                        </div>
+                        <div class="col text-truncate">
+                          <div class="d-flex align-items-center">
+                            <span class="text-body d-block">Sarah Wilson</span>
+                          </div>
+                          <div class="text-muted text-truncate mt-n1">Created new project</div>
+                        </div>
+                        <div class="col-auto">
+                          <small class="text-muted">Yesterday</small>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="list-group-item">
+                      <div class="row align-items-center">
+                        <div class="col-auto">
+                          <span class="avatar" style="background-image: url(https://cdn.jsdelivr.net/gh/TablerHQ/tabler@main/src/static/avatars/011m.jpg)"></span>
+                        </div>
+                        <div class="col text-truncate">
+                          <div class="d-flex align-items-center">
+                            <span class="text-body d-block">Michael Brown</span>
+                          </div>
+                          <div class="text-muted text-truncate mt-n1">Uploaded 3 new files</div>
+                        </div>
+                        <div class="col-auto">
+                          <small class="text-muted">2 days ago</small>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="col-md-6">
+                <div class="card">
+                  <div class="card-header">
+                    <h3 class="card-title">System Status</h3>
+                    <div class="card-actions">
+                      <a href="#" class="btn btn-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="icon" width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-9 0a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /><path d="M12 10m-3 0a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /><path d="M12 15l0 .01" /></svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="card-body">
+                    <div class="datagrid">
+                      <div class="datagrid-item">
+                        <div class="datagrid-title">CPU Usage</div>
+                        <div class="datagrid-content">
+                          <div class="d-flex align-items-center">
+                            <div class="h5 mb-0">25%</div>
+                            <div class="ms-2">
+                              <span class="badge bg-green">Normal</span>
+                            </div>
+                          </div>
+                          <div class="progress progress-sm mt-1">
+                            <div class="progress-bar bg-success" style="width: 25%"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="datagrid-item">
+                        <div class="datagrid-title">Memory Usage</div>
+                        <div class="datagrid-content">
+                          <div class="d-flex align-items-center">
+                            <div class="h5 mb-0">62%</div>
+                            <div class="ms-2">
+                              <span class="badge bg-blue">Optimal</span>
+                            </div>
+                          </div>
+                          <div class="progress progress-sm mt-1">
+                            <div class="progress-bar bg-info" style="width: 62%"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="datagrid-item">
+                        <div class="datagrid-title">Disk Space</div>
+                        <div class="datagrid-content">
+                          <div class="d-flex align-items-center">
+                            <div class="h5 mb-0">85%</div>
+                            <div class="ms-2">
+                              <span class="badge bg-orange">Warning</span>
+                            </div>
+                          </div>
+                          <div class="progress progress-sm mt-1">
+                            <div class="progress-bar bg-warning" style="width: 85%"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="datagrid-item">
+                        <div class="datagrid-title">Network</div>
+                        <div class="datagrid-content">
+                          <div class="d-flex align-items-center">
+                            <div class="h5 mb-0">Up: 12Mbps</div>
+                            <div class="ms-2">
+                              <span class="badge bg-green">Normal</span>
+                            </div>
+                          </div>
+                          <div class="d-flex align-items-center">
+                            <div class="h5 mb-0">Down: 45Mbps</div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <footer class="footer footer-transparent d-print-none">
+          <div class="container-xl">
+            <div class="row text-center align-items-center flex-row-reverse">
+              <div class="col-lg-auto ms-lg-auto">
+                <ul class="list-inline list-inline-dots mb-0">
+                  <li class="list-inline-item"><a href="./settings.html" class="link-secondary">Settings</a></li>
+                  <li class="list-inline-item"><a href="#" class="link-secondary">Documentation</a></li>
+                  <li class="list-inline-item"><a href="#" class="link-secondary">API</a></li>
+                </ul>
+              </div>
+              <div class="col-12 col-lg-auto mt-3 mt-lg-0">
+                <ul class="list-inline list-inline-dots mb-0">
+                  <li class="list-inline-item">
+                    Copyright &copy; 2023
+                    <a href="#" class="link-secondary">Dashboard App</a>.
+                    All rights reserved.
+                  </li>
+                  <li class="list-inline-item">
+                    <a href="#" class="link-secondary" rel="noopener">v1.0.0</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </footer>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="/tabler/js/tabler.min.js"></script>
+    <script src="/tabler/js/demo.min.js"></script>
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+      // Socket.IO connection
+      const socket = io();
+      
+      // Update connection status
+      socket.on('connect', function() {
+        document.getElementById('status-indicator').className = 'status-indicator status-online';
+        document.getElementById('connection-status').textContent = 'Connected';
+        console.log('Connected to server');
+      });
+      
+      socket.on('disconnect', function() {
+        document.getElementById('status-indicator').className = 'status-indicator status-offline';
+        document.getElementById('connection-status').textContent = 'Disconnected';
+        console.log('Disconnected from server');
+      });
+      
+      // Listen for dashboard updates
+      socket.on('dashboard_update_received', function(data) {
+        console.log('Received dashboard update:', data);
+        // Update dashboard elements in real-time
+        // You can update specific elements here based on received data
+      });
+      
+      // Listen for settings updates
+      socket.on('settings_updated', function(data) {
+        console.log('Settings updated:', data);
+        // Handle settings update notifications
+      });
+      
+      // Send activity update every 30 seconds
+      setInterval(function() {
+        socket.emit('activity', {
+          type: 'dashboard_view',
+          timestamp: new Date().toISOString()
+        });
+      }, 30000);
+      
+      // Simulate real-time chart data (in a real app, this would come from the server)
+      function updateChart() {
+        // This would typically update with real data
+        console.log('Updating chart data...');
+      }
+      
+      // Update chart every 5 seconds
+      setInterval(updateChart, 5000);
+    </script>
+  </body>
+</html>

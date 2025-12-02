@@ -1,0 +1,109 @@
+/* Custom styles for Dashboard App */
+
+/* Status indicator styles */
+.status-indicator {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 8px;
+}
+
+.status-online {
+  background-color: #2fb344;
+}
+
+.status-offline {
+  background-color: #d63939;
+}
+
+/* Card hover effects */
+.card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+/* Notification dropdown */
+.notification-dropdown {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .page-header .page-title {
+    font-size: 1.5rem;
+  }
+  
+  .datagrid-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .datagrid-title {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  
+  .datagrid-content {
+    width: 100%;
+  }
+}
+
+/* Custom progress bar */
+.progress-sm {
+  height: 0.5rem;
+}
+
+/* Form validation styles */
+.form-control.is-invalid {
+  border-color: #d63939;
+}
+
+.form-control.is-valid {
+  border-color: #2fb344;
+}
+
+.invalid-feedback {
+  color: #d63939;
+  font-size: 0.875rem;
+}
+
+.valid-feedback {
+  color: #2fb344;
+  font-size: 0.875rem;
+}
+
+/* Alert positioning */
+.alert {
+  margin-bottom: 1rem;
+}
+
+/* Footer adjustments */
+.footer {
+  margin-top: auto;
+}
+
+/* Sidebar toggle */
+.navbar-brand-autodark {
+  font-weight: 600;
+}
+
+/* Button group spacing */
+.btn-list .btn {
+  margin-bottom: 0.5rem;
+}
+
+@media (min-width: 576px) {
+  .btn-list .btn {
+    margin-bottom: 0;
+  }
+  
+  .btn-list .btn:not(:last-child) {
+    margin-right: 0.5rem;
+  }
+}
