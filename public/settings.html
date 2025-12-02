@@ -501,7 +501,7 @@
         document.getElementById('node-version').textContent = 'v18.17.0';
         document.getElementById('socketio-version').textContent = '4.7.2';
         document.getElementById('connected-clients').textContent = socket.id ? '1' : '0';
-        document.getElementById('uptime').textContent = formatUptime(process.uptime ? process.uptime() : 0);
+        document.getElementById('uptime').textContent = 'Calculating...';
       }
       
       // Helper function to format uptime
@@ -509,7 +509,7 @@
         const days = Math.floor(uptime / 86400);
         const hours = Math.floor((uptime % 86400) / 3600);
         const minutes = Math.floor((uptime % 3600) / 60);
-        
+
         if (days > 0) {
           return `${days}d ${hours}h ${minutes}m`;
         } else if (hours > 0) {
@@ -546,14 +546,9 @@
       document.addEventListener('DOMContentLoaded', function() {
         // Set last settings update time
         document.getElementById('last-settings-update').textContent = new Date().toLocaleString();
-        
-        // Format uptime if we have access to uptime
-        if (typeof process !== 'undefined' && process.uptime) {
-          document.getElementById('uptime').textContent = formatUptime(process.uptime());
-        } else {
-          // Fallback for browser
-          document.getElementById('uptime').textContent = 'Calculating...';
-        }
+
+        // Uptime information needs to be fetched from the server
+        document.getElementById('uptime').textContent = 'Calculating...';
       });
     </script>
   </body>
