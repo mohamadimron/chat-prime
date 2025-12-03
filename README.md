@@ -10,7 +10,7 @@ A web dashboard application built with Node.js, SQLite, Socket.IO, and Tabler UI
 - **SQLite Database**: For storing user data and settings
 - **Complete Logging**: With Winston and storage in SQLite
 - **Tabler UI**: Modern, responsive UI framework
-- **API Endpoints**: RESTful API for data access
+- **API Endpoints**: RESTful API for data access.
 
 ## Project Structure
 
